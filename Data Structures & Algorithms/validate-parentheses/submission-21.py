@@ -1,0 +1,14 @@
+class Solution:
+    def isValid(self, s: str) -> bool:
+        hash_map = {')': '(', ']': '[', '}': '{'}
+        stack = []
+
+        for c in s:
+            if c in hash_map:
+                last = stack.pop()
+                if last != hash_map[c]:
+                    return False
+            else:
+                stack.append(c)
+
+        return True if not stack else False
